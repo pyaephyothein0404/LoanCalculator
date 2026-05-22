@@ -1,0 +1,15 @@
+# Free static hosting for the UAB loan calculator demo
+# https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  command = "pnpm install && pnpm run build:static"
+  publish = "dist/public"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA routing (wouter): /emi-calculator and deep links
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

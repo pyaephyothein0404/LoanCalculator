@@ -1,0 +1,389 @@
+/* 
+ * UAB Bank Loan Calculator — Global Styles
+ * Design Philosophy: Premium Banking Elegance
+ * Colors: UAB Light Blue, Light Green, Light Purple (brand refresh)
+ * Typography: Plus Jakarta Sans (headings), Inter (body), JetBrains Mono (numbers)
+ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* UAB Custom Colors */
+  --color-uab-navy: #3B82F6;
+  --color-uab-navy-light: #60A5FA;
+  --color-uab-navy-dark: #2563EB;
+  --color-uab-red: #22C55E;
+  --color-uab-red-light: #4ADE80;
+  --color-uab-pearl: #F1F9FF;
+  --color-uab-light-blue: #E7F6FF;
+  --color-uab-border: rgba(124, 58, 237, 0.12);
+}
+
+:root {
+  --radius: 0.75rem;
+  --primary: oklch(0.22 0.08 250);
+  --primary-foreground: oklch(0.98 0 0);
+  --background: oklch(0.99 0.003 240);
+  --foreground: oklch(0.15 0.02 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0.02 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.02 250);
+  --secondary: oklch(0.96 0.008 240);
+  --secondary-foreground: oklch(0.3 0.04 250);
+  --muted: oklch(0.96 0.005 240);
+  --muted-foreground: oklch(0.55 0.02 250);
+  --accent: oklch(0.95 0.01 240);
+  --accent-foreground: oklch(0.22 0.08 250);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.91 0.008 240);
+  --input: oklch(0.91 0.008 240);
+  --ring: oklch(0.22 0.08 250);
+  --chart-1: oklch(0.22 0.08 250);
+  --chart-2: oklch(0.55 0.22 25);
+  --chart-3: oklch(0.6 0.15 250);
+  --chart-4: oklch(0.7 0.1 250);
+  --chart-5: oklch(0.8 0.05 250);
+  --sidebar: oklch(0.22 0.08 250);
+  --sidebar-foreground: oklch(0.98 0 0);
+  --sidebar-primary: oklch(0.98 0 0);
+  --sidebar-primary-foreground: oklch(0.22 0.08 250);
+  --sidebar-accent: oklch(0.3 0.08 250);
+  --sidebar-accent-foreground: oklch(0.98 0 0);
+  --sidebar-border: oklch(0.3 0.08 250);
+  --sidebar-ring: oklch(0.98 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .font-mono-numbers {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* UAB Custom Components */
+  .uab-navy { color: #3B82F6; }
+  .uab-red { color: #22C55E; }
+  .bg-uab-navy { background-color: #3B82F6; }
+  .bg-uab-red { background-color: #22C55E; }
+  .bg-uab-light-blue { background-color: #E7F6FF; }
+  .bg-uab-pearl { background-color: #F1F9FF; }
+  .border-uab-navy-10 { border-color: rgba(124, 58, 237, 0.12); }
+
+  /* Results Panel Card */
+  .results-panel {
+    background: linear-gradient(145deg, #E7F6FF 0%, #F1ECFF 100%);
+    border: 1px solid rgba(124, 58, 237, 0.14);
+    border-radius: 1rem;
+    box-shadow: 0 4px 24px rgba(124, 58, 237, 0.12), 0 1px 4px rgba(59, 130, 246, 0.08);
+  }
+
+  /* Hero Number Display */
+  .hero-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #7C3AED;
+    line-height: 1.1;
+  }
+
+  .hero-number-currency {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #22C55E;
+  }
+
+  /* Step Indicator */
+  .step-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .step-dot {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+  }
+  .step-dot.active {
+    background-color: rgba(167, 139, 250, 0.42);
+    color: #DCFCE7;
+    box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.16);
+  }
+  .step-dot.completed {
+    background-color: rgba(167, 139, 250, 0.32);
+    color: #DCFCE7;
+  }
+  .step-dot.inactive {
+    background-color: #e5e7eb;
+    color: #9ca3af;
+  }
+  .step-line {
+    flex: 1;
+    height: 2px;
+    background-color: #e5e7eb;
+    transition: background-color 0.3s ease;
+  }
+  .step-line.completed {
+    background-color: #003366;
+  }
+
+  /* Donut Chart Animation */
+  @keyframes donut-draw {
+    from { stroke-dashoffset: 565; }
+    to { stroke-dashoffset: var(--target-offset); }
+  }
+  .donut-segment {
+    animation: donut-draw 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  /* Count-up pulse animation */
+  @keyframes number-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+  .number-updated {
+    animation: number-pulse 0.4s ease-out;
+  }
+
+  /* Slider custom styling - enhanced track and thumb */
+  .uab-slider span[role="slider"] {
+    background-color: #7C3AED !important;
+    border: 3px solid white !important;
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.35) !important;
+    width: 22px !important;
+    height: 22px !important;
+  }
+  .uab-slider [data-orientation="horizontal"] {
+    height: 6px !important;
+    background-color: rgba(59, 130, 246, 0.16) !important;
+    border-radius: 9999px !important;
+  }
+  .uab-slider [data-orientation="horizontal"] > span:first-child {
+    background-color: #22C55E !important;
+    border-radius: 9999px !important;
+  }
+
+  /* Apply button */
+  .apply-btn {
+    background-color: #22C55E;
+    color: white;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.875rem 2rem;
+    border-radius: 0.75rem;
+    width: 100%;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 16px rgba(34, 197, 94, 0.3);
+    letter-spacing: 0.025em;
+  }
+  .apply-btn:hover {
+    background-color: #16A34A;
+    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.38);
+    transform: translateY(-1px);
+  }
+  .apply-btn:active {
+    transform: translateY(0);
+  }
+
+  /* Loan type card */
+  .loan-type-card {
+    border: 2px solid transparent;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: white;
+  }
+  .loan-type-card:hover {
+    border-color: rgba(59, 130, 246, 0.3);
+    box-shadow: 0 2px 12px rgba(59, 130, 246, 0.12);
+  }
+  .loan-type-card.selected {
+    border-color: #7C3AED;
+    background-color: #E7F6FF;
+    box-shadow: 0 2px 12px rgba(124, 58, 237, 0.16);
+  }
+
+  /* Category card */
+  .category-card {
+    border: 2px solid transparent;
+    border-radius: 1rem;
+    padding: 1.5rem 1rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    background: white;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .category-card:hover {
+    border-color: rgba(167, 139, 250, 0.2);
+    box-shadow: 0 4px 16px rgba(167, 139, 250, 0.1);
+    transform: translateY(-2px);
+  }
+  .category-card.selected {
+    border-color: #7C3AED;
+    background: linear-gradient(135deg, #E7F6FF 0%, #EAFDE7 48%, #F1ECFF 100%);
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.2);
+    transform: translateY(-2px);
+  }
+
+  /* Form input styling */
+  .uab-input {
+    border: 1.5px solid rgba(124, 58, 237, 0.2);
+    border-radius: 0.625rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.9375rem;
+    transition: all 0.2s ease;
+    background: white;
+    width: 100%;
+  }
+  .uab-input:focus {
+    outline: none;
+    border-color: #7C3AED;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+  }
+
+  /* Metric card in results */
+  .metric-card {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    border: 1px solid rgba(124, 58, 237, 0.1);
+  }
+
+  /* Fade-in animation for panels */
+  @keyframes fade-slide-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-fade-in {
+    animation: fade-slide-in 0.4s ease-out forwards;
+  }
+
+  /* Slide-in from right for step transitions */
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  .animate-slide-in {
+    animation: slide-in-right 0.35s ease-out forwards;
+  }
+
+  /* Confirmation success animation */
+  @keyframes success-bounce {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .animate-success {
+    animation: success-bounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+}
